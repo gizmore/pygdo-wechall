@@ -21,8 +21,6 @@ from gdo.country.GDT_Country import GDT_Country
 from gdo.date.GDT_Created import GDT_Created
 from gdo.date.GDT_Date import GDT_Date
 from gdo.date.GDT_Edited import GDT_Edited
-from gdo.forum.GDT_Board import GDT_Board
-from gdo.forum.GDT_Thread import GDT_Thread
 from gdo.language.GDT_Language import GDT_Language
 from gdo.message.GDT_Message import GDT_Message
 from gdo.net.GDT_Url import GDT_Url
@@ -101,8 +99,10 @@ class WC_Site(WithTags, GDO):
             GDT_String('site_signal').label('signal'),
             GDT_String('site_whatsapp').label('whatsapp'),
 
-            GDT_Board('site_board').label('board'),
-            GDT_Thread('site_thread').label('thread'),
+            # Forum references are deliberately plain IDs while the forum
+            # module is rebuilt around its nested-set board model.
+            GDT_UInt('site_board').label('board'),
+            GDT_UInt('site_thread').label('thread'),
 
             GDT_Url('site_url').reachable().label('url'),
             GDT_String('site_url_mail'),
